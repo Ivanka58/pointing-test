@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#08130f">
+    <meta name="color-scheme" content="dark">
+
+    <title>Алиса &amp; Кирилл — 24 мая 2026</title>
+    <meta name="description" content="Свадебное приглашение: Алиса и Кирилл приглашают вас разделить с ними самый важный день — 24 мая 2026 года, ресторан «Ласточкино гнездо».">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Алиса &amp; Кирилл — 24 мая 2026">
+    <meta property="og:description" content="Мы начинаем новую главу. Будете с нами в этот день?">
+    <meta property="og:image" content="./images/reception.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <script>
+        document.documentElement.classList.add("js");
+    </script>
+
+    <style>
+        /* Первичная заглушка до загрузки стилей — чтобы не было белой вспышки */
+        html, body { margin: 0; background: #08130f; }
+        body.is-locked { overflow: hidden; height: 100vh; }
+        #preloader { position: fixed; inset: 0; z-index: 900; background: #08130f; }
+    </style>
+</head>
+<body class="is-locked">
+
+    <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+    <!-- Плёночное зерно и глобальный слой лепестков/искр -->
+    <div class="grain" aria-hidden="true"></div>
+    <canvas id="fx" class="fx" aria-hidden="true"></canvas>
+
+    <!-- Кастомный курсор -->
+    <div id="cursor" class="cursor" aria-hidden="true">
+        <span class="cursor__dot"></span>
+        <span class="cursor__ring"><span class="cursor__label"></span></span>
+    </div>
+
+    <!-- Шторка кинематографичного перехода -->
+    <div id="wipe" class="wipe" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <!-- Первый экран (рендерится из src/config.js) -->
+    <section id="invite" class="invite" aria-label="Свадебное приглашение"></section>
+
+    <!-- Основной сайт (рендерится из src/config.js) -->
+    <div id="experience" class="experience" aria-hidden="true"></div>
+
+    <!-- Прелоадер -->
+    <div id="preloader" class="preloader" aria-hidden="true">
+        <div class="preloader__inner">
+            <div class="preloader__seal">
+                <svg class="preloader__seal-svg" viewBox="0 0 200 200" fill="none">
+                    <circle class="preloader__circle preloader__circle--outer" cx="100" cy="100" r="88"/>
+                    <circle class="preloader__circle preloader__circle--inner" cx="100" cy="100" r="77"/>
+                </svg>
+                <div class="preloader__monogram"><span>A</span><i>&amp;</i><span>K</span></div>
+            </div>
+            <p class="preloader__names">Алиса <i>&amp;</i> Кирилл</p>
+            <div class="preloader__bar"><span id="preloader-bar"></span></div>
+            <p class="preloader__meta"><span>WEDDING INVITATION</span><span id="preloader-count">0%</span></p>
+        </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <noscript>
+        <div class="noscript">Для работы сайта, пожалуйста, включите JavaScript.</div>
+    </noscript>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

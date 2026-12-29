@@ -1,0 +1,222 @@
+/* ==========================================================================
+   ДОСТУПНОСТЬ: reduced motion, print и финальные правки
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        transition-delay: 0s !important;
+    }
+
+    html.js .line-inner,
+    html.js .invite__name .ch__in,
+    html.js .invite__amp-in {
+        transform: none !important;
+    }
+
+    html.js .intro-fade {
+        opacity: 1 !important;
+    }
+
+    .grain {
+        animation: none;
+    }
+
+    .marquee__track {
+        animation: none;
+        transform: none;
+    }
+
+    .map__route {
+        stroke-dasharray: none;
+        stroke-dashoffset: 0;
+    }
+
+    .dresscode__scribble path {
+        stroke-dasharray: none;
+        stroke-dashoffset: 0;
+        animation: none;
+    }
+
+    .invite__badge-icon,
+    .invite__orb,
+    .disco__halo,
+    .disco__fallback-ball,
+    .disco__fallback-beam,
+    .program__badge-svg,
+    .location__seal-svg,
+    .invite__badge-svg,
+    .pcard__glow,
+    .map__origin-pulse,
+    .map__dest-pulse,
+    .map__route-dots {
+        animation: none !important;
+    }
+
+    .modal__card,
+    .modal__backdrop,
+    .modal__seal-ring,
+    .modal__seal-check,
+    .modal__spark,
+    .program__track,
+    .collage__card {
+        transition: none !important;
+    }
+
+    .modal__card {
+        opacity: 1;
+        transform: none;
+    }
+
+    .modal .modal__seal-ring,
+    .modal .modal__seal-check {
+        stroke-dashoffset: 0 !important;
+    }
+
+    .modal .modal__spark {
+        opacity: 1 !important;
+    }
+
+    .site-header,
+    .section-dots,
+    .scroll-progress {
+        transition: none !important;
+    }
+
+    /* коллаж без JS-веера: аккуратный статичный ряд */
+    .collage__stage {
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        gap: clamp(8px, 2vw, 22px);
+        height: auto;
+        padding: 14px 0 6px;
+    }
+
+    .collage__card {
+        position: relative;
+        left: auto;
+        top: auto;
+        translate: none;
+        flex: none;
+        width: clamp(100px, 27vw, 240px);
+        transform: none !important;
+    }
+
+    .collage__card--1 { transform: rotate(-4deg) translateY(14px) !important; }
+    .collage__card--2 { transform: rotate(1.5deg) !important; }
+    .collage__card--3 { transform: rotate(4deg) translateY(16px) !important; }
+
+    .intro__hand,
+    .dresscode__note,
+    .rsvp__note,
+    .invite__bottom small {
+        transform: none !important;
+    }
+}
+
+/* Принудительно уменьшенное движение на десктопе: программа — ручной
+   горизонтальный скролл вместо pin-анимации (класс ставит main.js) */
+@media (min-width: 960px) and (prefers-reduced-motion: reduce) {
+    .program.is-static .program__pin {
+        height: auto;
+        min-height: 0;
+        align-items: stretch;
+        padding: calc(var(--header-h) + 48px) 0 clamp(56px, 8vh, 90px);
+        overflow: visible;
+    }
+
+    .program.is-static .program__ghost {
+        display: none;
+    }
+
+    .program.is-static .program__layout {
+        grid-template-columns: 1fr;
+        align-items: start;
+        gap: clamp(12px, 2vw, 24px);
+        padding-left: 0;
+    }
+
+    .program.is-static .program__aside {
+        max-width: none;
+        padding: 0 var(--gutter);
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: end;
+        column-gap: 24px;
+    }
+
+    .program.is-static .program__aside > .label,
+    .program.is-static .program__title {
+        grid-column: 1 / -1;
+    }
+
+    .program.is-static .program__meta {
+        grid-column: 2;
+        grid-row: 3;
+        margin-top: 0;
+    }
+
+    .program.is-static .program__progress--desktop {
+        display: none;
+    }
+
+    .program.is-static .program__hint--desktop {
+        display: none;
+    }
+
+    .program.is-static .program__hint--mobile {
+        display: block;
+        max-width: 220px;
+    }
+
+    .program.is-static .program__viewport {
+        overflow-x: auto;
+        padding: 12px var(--gutter) 18px;
+        scroll-snap-type: x proximity;
+        scrollbar-width: thin;
+    }
+
+    .program.is-static .program__track {
+        padding-left: 0;
+        transform: none !important;
+    }
+
+    .program.is-static .pcard {
+        scroll-snap-align: start;
+    }
+}
+
+@media print {
+    .grain,
+    .fx,
+    .cursor,
+    .wipe,
+    .preloader,
+    .site-header,
+    .section-dots,
+    .scroll-progress,
+    .invite,
+    .menu {
+        display: none !important;
+    }
+
+    body.is-locked {
+        overflow: visible;
+        height: auto;
+    }
+
+    .line-inner,
+    .ch__in {
+        transform: none !important;
+    }
+
+    .intro-fade {
+        opacity: 1 !important;
+    }
+}
