@@ -28,7 +28,7 @@ export function createAmbientAudio({ volume = 0.55 } = {}) {
     let chordIndex = 0;
     let bellSeed = 0;
 
-    const baseVol = Math.max(0.05, Math.min(1, volume)) * 0.5;
+    const baseVol = Math.max(0.05, Math.min(1, volume)) * 1.6;
 
     function init() {
         if (ctx || !AC) return !!ctx;
@@ -111,7 +111,6 @@ export function createAmbientAudio({ volume = 0.55 } = {}) {
         const pan = (r2 - 0.5) * 1.1;
         const peak = 0.035 + r2 * 0.02;
 
-        let out = ctx.destination;
         const g = ctx.createGain();
         if (typeof ctx.createStereoPanner === "function") {
             const p = ctx.createStereoPanner();
@@ -190,13 +189,12 @@ export function createAmbientAudio({ volume = 0.55 } = {}) {
     function start() {
         if (!AC) return false;
         if (!init()) return false;
-        if (!enabled) {
-            enabled = true;
-            schedule();
-            scheduleBells();
-        }
+        // Сначала включаем флаг: schedule() и scheduleBells() не планируют звук, пока playing === false
         playing = true;
+        enabled = true;
         if (ctx.state === "suspended") ctx.resume();
+        if (!chordTimer) schedule();
+        if (!bellTimer) scheduleBells();
         const now = ctx.currentTime;
         master.gain.cancelScheduledValues(now);
         master.gain.setValueAtTime(Math.max(0.0001, master.gain.value), now);

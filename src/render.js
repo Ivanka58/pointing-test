@@ -50,8 +50,14 @@ export function chars(text, start = 0) {
         .join("");
 }
 
+// Акцентную строку (золотой градиент через background-clip: text) нельзя дробить
+// на анимируемые по одной буквы: трансформированные слои .ch__in не участвуют в
+// отсечении фона по тексту, и буквы становятся прозрачными (видны только при
+// выделении). Поэтому акцентная строка — обычный текст, а «выезжает» целиком.
 const headingLine = (text, accent = false) =>
-    `<span class="mask"><span class="line-inner${accent ? " is-accent" : ""}">${chars(text)}</span></span>`;
+    accent
+        ? `<span class="mask"><span class="line-inner is-accent">${esc(text)}</span></span>`
+        : `<span class="mask"><span class="line-inner">${chars(text)}</span></span>`;
 
 /* ======================================================================
    ПЕРВЫЙ ЭКРАН — ПРИГЛАШЕНИЕ
@@ -460,7 +466,7 @@ function dresscodeTemplate(c) {
                     ${s.titleLines
                         .map((line, i) =>
                             i === 1
-                                ? `<span class="mask"><span class="line-inner is-accent shine-text">${chars(line)}</span></span>`
+                                ? `<span class="mask"><span class="line-inner is-accent shine-text">${esc(line)}</span></span>`
                                 : headingLine(line, false)
                         )
                         .join("")}
