@@ -144,17 +144,24 @@ src/
 public/
   images/                фотографии
   favicon.svg
-.github/workflows/deploy.yml   автосборка и публикация на GitHub Pages
+.github/workflows/deploy.yml   автосборка (и публикация на GitHub Pages, если он включён)
 ```
 
 ## Публикация (GitHub Pages)
 
-Workflow `.github/workflows/deploy.yml` собирает проект и публикует `dist/` при каждом пуше в `main`.
-Чтобы он сработал, в репозитории должен быть включён GitHub Pages с источником **GitHub Actions**
-(Settings → Pages → Build and deployment → Source: GitHub Actions). Для **приватных** репозиториев
-GitHub Pages доступен только на платных тарифах (Pro/Team/Enterprise); на бесплатном тарифе
-репозиторий нужно сделать публичным либо раздавать сайт локально (`npm run preview`) или на любом
-статическом хостинге (Netlify, Vercel, Cloudflare Pages — папка `dist/`).
+Workflow `.github/workflows/deploy.yml` при каждом пуше в `main` собирает проект (`npm ci && npm run build`),
+а если в репозитории включён GitHub Pages с источником **GitHub Actions**
+(Settings → Pages → Build and deployment → Source: GitHub Actions) — ещё и публикует `dist/`.
+
+Для **приватных** репозиториев GitHub Pages доступен только на платных тарифах (Pro/Team/Enterprise).
+На бесплатном тарифе workflow всё равно проходит (зелёная галочка) и просто пропускает публикацию.
+Чтобы сайт был в интернете, выберите один из вариантов:
+
+- сделать репозиторий публичным (Settings → General → Change visibility) и включить Pages с источником
+  GitHub Actions — сайт появится на `https://ivanka58.github.io/pointing-test/`;
+- или подключить любой статический хостинг (Netlify, Vercel, Cloudflare Pages, GitHub Pages на другом
+  аккаунте) и указать в качестве папки публикации `dist/`, а команды сборки — `npm run build`;
+- или раздавать сайт локально: `npm run preview` → `http://localhost:4173`.
 
 ## Кредиты
 
